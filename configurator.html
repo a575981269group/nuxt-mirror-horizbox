@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Instant Box Configurator · horizbox — Custom Mailer &amp; Rigid Boxes</title>
+<meta content="Configure your custom packaging box in 30 seconds: choose mailer, rigid, folding carton or corrugated shipper, set L×W×H in inches or cm, pick material, finishing and quantity. Live 3D preview, production lead time, DDP transit estimate and a free downloadable dieline." name="description"/>
+<meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/>
+<meta content="#1B2A4A" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="horizbox" property="og:site_name"/>
+<meta content="Instant Box Configurator · horizbox — Custom Mailer &amp; Rigid Boxes" property="og:title"/>
+<meta content="Configure your custom box in 30s: style, size, material, finishing, quantity. Live 3D preview, DDP transit estimate, free dieline download." property="og:description"/>
+<meta content="https://horizbox.com/configurator.html" property="og:url"/>
+<meta content="https://horizbox.com/assets/products/matte-rigid-gift-box-1-t.webp" property="og:image"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Instant Box Configurator · horizbox" name="twitter:title"/>
+<meta content="Configure your custom box in 30s: style, size, material, finishing, quantity. Live 3D preview, free dieline download." name="twitter:description"/>
+<meta content="https://horizbox.com/assets/products/matte-rigid-gift-box-1-t.webp" name="twitter:image"/>
+
+<link href="/horizbox/configurator.css" rel="stylesheet"/>
+<link href="/horizbox/assets/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="/horizbox/configurator/" rel="canonical"/>
+</head>
+<body>
+<header class="cfg-topbar">
+<div class="container cfg-topbar-inner">
+<a class="cfg-brand" href="/horizbox/">horiz<em>box</em></a>
+<div class="cfg-top-actions">
+<a class="cfg-home" data-i18n="cfg.backHome" href="/horizbox/">← Back to site</a>
+<div class="cfg-lang" id="cfgLang">
+<span class="active" data-lang="en">EN</span><span data-lang="zh">中文</span>
+</div>
+</div>
+</div>
+</header>
+<section class="cfg-hero container">
+<span class="cfg-kicker" data-i18n="cfg.kicker">INSTANT BOX CONFIGURATOR</span>
+<h1 data-i18n="cfg.title">Configure your box in 30 seconds</h1>
+<p data-i18n="cfg.sub">Pick a style, set the size in inches or centimetres, choose material and finishing — see a live 3D preview, production lead time, DDP transit estimate, and download a free dieline before you even talk to us.</p>
+</section>
+<main class="container cfg-grid">
+<!-- ===== LEFT: inputs ===== -->
+<section>
+<div class="cfg-card">
+<h3><span class="step">1</span><span data-i18n="cfg.step1">Box style</span></h3>
+<div class="cfg-seg" id="cfgStyles"></div>
+</div>
+<div class="cfg-card">
+<h3><span class="step">2</span><span data-i18n="cfg.step2">Dimensions</span></h3>
+<div class="cfg-unit-toggle" id="cfgUnit">
+<span class="active" data-unit="in">inch (in)</span><span data-unit="cm">centimetre (cm)</span>
+</div>
+<div class="cfg-row3">
+<label class="cfg-field"><span id="lblL">Length (in)</span><input id="cfgL" min="0.5" step="0.25" type="number" value="10"/></label>
+<label class="cfg-field"><span id="lblW">Width (in)</span><input id="cfgW" min="0.5" step="0.25" type="number" value="8"/></label>
+<label class="cfg-field"><span id="lblH">Height (in)</span><input id="cfgH" min="0.5" step="0.25" type="number" value="3"/></label>
+</div>
+<p class="cfg-note" data-i18n="cfg.dimNote">Internal dimensions. Need help sizing? Tell us your product size and we will size the box for you — free.</p>
+</div>
+<div class="cfg-card">
+<h3><span class="step">3</span><span data-i18n="cfg.step3">Material</span></h3>
+<div class="cfg-seg" id="cfgMats"></div>
+</div>
+<div class="cfg-card">
+<h3><span class="step">4</span><span data-i18n="cfg.step4">Finishing (optional)</span></h3>
+<div class="cfg-chips" id="cfgFins"></div>
+</div>
+<div class="cfg-card">
+<h3><span class="step">5</span><span data-i18n="cfg.step5">Quantity</span></h3>
+<div class="cfg-chips" id="cfgQtys"></div>
+<div class="cfg-row2" style="margin-top:12px">
+<label class="cfg-field"><span data-i18n="cfg.ship">Freight to USA</span>
+<select id="cfgShip">
+<option data-i18n="cfg.sea" value="sea">Sea freight (DDP) — 15–20 days</option>
+<option data-i18n="cfg.air" value="air">Air freight (DDP) — 5–7 days</option>
+</select>
+</label>
+<label class="cfg-field"><span data-i18n="cfg.dest">Destination ZIP / city</span><input id="cfgDest" placeholder="e.g. 90021 Los Angeles" type="text"/></label>
+</div>
+</div>
+</section>
+<!-- ===== RIGHT: preview + summary ===== -->
+<aside>
+<div class="cfg-card">
+<h3 data-i18n="cfg.preview">Live 3D preview</h3>
+<div class="cfg-stage" id="cfgStage">
+<div class="cfg-box" id="cfgBox"></div>
+<div class="cfg-stage-hint" data-i18n="cfg.dragHint">Drag to rotate</div>
+</div>
+<input class="cfg-rotate" id="cfgRotate" max="360" min="0" type="range" value="-28"/>
+<div class="cfg-dims" id="cfgDims"></div>
+</div>
+<div class="cfg-card">
+<h3 data-i18n="cfg.spec">Your specification</h3>
+<ul class="cfg-sum" id="cfgSum"></ul>
+<div class="cfg-timeline">
+<div class="cfg-tl-node"><b id="cfgLead">12–18 d</b><small data-i18n="cfg.leadLbl">Production</small></div>
+<div class="cfg-tl-arrow">→</div>
+<div class="cfg-tl-node"><b id="cfgTransit">15–20 d</b><small data-i18n="cfg.transitLbl">DDP to USA</small></div>
+</div>
+<div class="cfg-actions">
+<button class="cfg-btn cfg-btn-ghost" data-i18n="cfg.dieline" id="cfgDielineBtn">📐 Download free dieline</button>
+<a class="cfg-btn cfg-btn-wa" data-i18n="cfg.wa" href="#" id="cfgWaBtn" rel="noopener" target="_blank">💬 Get WhatsApp quote</a>
+</div>
+<!-- lead capture -->
+<div class="cfg-lead">
+<div class="cfg-lead-title" data-i18n="cfg.leadTitle">Send this spec for a formal quote</div>
+<div class="cfg-lead-sub" data-i18n="cfg.leadSub">We reply within 24 hours with a firm quote and a print-ready dieline.</div>
+<div class="cfg-row2">
+<label class="cfg-field"><span data-i18n="cfg.name">Your name</span><input id="ldName" placeholder="Jane Doe" type="text"/></label>
+<label class="cfg-field"><span data-i18n="cfg.contact">Email or WhatsApp</span><input id="ldContact" placeholder="you@brand.com / +1…" type="text"/></label>
+</div>
+<label class="cfg-field"><span data-i18n="cfg.notes">Notes (optional)</span><textarea id="ldNotes" placeholder="Artwork ready? Target launch date?" rows="2"></textarea></label>
+<button class="cfg-btn cfg-btn-primary" data-i18n="cfg.submit" id="cfgSubmit" style="width:100%">Send my spec →</button>
+<div class="cfg-msg" id="cfgMsg"></div>
+</div>
+<p class="cfg-note" data-i18n="cfg.foot">※ Lead times are planning estimates for standard specs. Exact schedule confirmed with your dieline and artwork. EXW / FOB / DDP available.</p>
+</div>
+</aside>
+</main>
+<!-- ===== dieline modal ===== -->
+<div class="cfg-modal" hidden="" id="cfgModal">
+<div class="cfg-modal-inner">
+<div class="cfg-modal-head">
+<h4 id="cfgModalTitle">Dieline</h4>
+<button class="cfg-btn cfg-btn-ghost" id="cfgModalClose">✕</button>
+</div>
+<div class="cfg-modal-body" id="cfgModalBody"></div>
+<div class="cfg-modal-foot">
+<button class="cfg-btn cfg-btn-ghost" id="cfgPrint">🖨 Print / Save as PDF</button>
+<button class="cfg-btn cfg-btn-primary" id="cfgDownload">⬇ Download SVG</button>
+</div>
+<p class="cfg-note" data-i18n="cfg.dielineNote">Scale 1:1 in millimetres. Solid lines = cut, dashed lines = crease/fold. Open the SVG in any browser or vector editor, then Ctrl/Cmd + P to save as PDF at 100% scale.</p>
+</div>
+</div>
+<footer class="cfg-footer">
+<div class="container cfg-footer-inner">
+<span class="cfg-brand">horiz<em>box</em></span>
+<span data-i18n="cfg.footTag">Free dieline in 24h · Low MOQ from 100 pcs · FSC paper · DDP to the USA</span>
+<span><a href="https://wa.me/8618675845888" rel="noopener" target="_blank">💬 WhatsApp <span data-site-phone="">+86 186 7584 5888</span></a></span>
+</div>
+</footer>
+<script src="/horizbox/assets/config.js"></script>
+<script src="/horizbox/configurator.js"></script>
+</body>
+</html>
