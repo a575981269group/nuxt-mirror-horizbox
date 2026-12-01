@@ -1,0 +1,61 @@
+/*
+Theme Name: horizbox
+Theme URI: https://horizbox.com
+Author: horizbox
+Version: 2.0
+Description: horizbox.com 官方主题：1:1 复刻主站外观 + 原生 CPT/分类法模板，内容全部由 WordPress 管理。
+License: Private
+Text Domain: horizbox-lab
+*/
+/* 非首页没有深蓝 hero 垫底，header 必须自带深蓝背景，否则白色导航文字不可见
+   （主站博客页是靠 .blog-header 实现，复刻主题的 header 来自首页，故在此补齐） */
+body:not(.home) .header { background: #0F1B2D; box-shadow: 0 4px 24px rgba(0,0,0,.18); }
+body:not(.home) .header::before { content: none; }
+.reveal { opacity: 1 !important; transform: none !important; }
+.lab-post { max-width: 860px; }
+.lab-post h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 .5rem; }
+.lab-post h2 { font-size: 1.5rem; margin: 2rem 0 .4rem; }
+.lab-post p, .lab-post li { line-height: 1.85; font-size: 1.02rem; }
+.lab-meta { color: #6b7280; font-size: .9rem !important; margin: .3rem 0 1.6rem !important; }
+.lab-content img { max-width: 100%; height: auto; }
+.lab-post-item { padding: 1.6rem 0; border-bottom: 1px solid rgba(27,42,74,.12); }
+.lab-post-item a { color: #1B2A4A; text-decoration: none; }
+.lab-post-item a:hover { text-decoration: underline; }
+#wp-lab-posts .cap-card h3 a, #wp-lab-products .cap-card h3 a { color: #1B2A4A; text-decoration: none; }
+.lab-prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+.lab-prod-card { background: #fff; border: 1px solid #E3E9F2; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15,27,45,.06); transition: transform .3s, box-shadow .3s; }
+.lab-prod-card:hover { transform: translateY(-5px); box-shadow: 0 20px 46px rgba(15,27,45,.16); }
+.lab-prod-card > a > img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #F4F7FB; }
+.lab-prod-body { padding: 15px 18px 20px; }
+.lab-prod-body h3 { margin: 0 0 6px; font-size: 1.02rem; }
+.lab-prod-body h3 a { color: #1B2A4A; text-decoration: none; }
+.lab-prod-body p { margin: 0; color: #5C6B85; font-size: .9rem; line-height: 1.6; }
+.lab-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #FF5A2D; margin-bottom: 8px; }
+.lab-cats { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.lab-cats a { display: inline-block; padding: 7px 14px; border: 1px solid #E3E9F2; border-radius: 999px;
+  color: #1B2A4A; text-decoration: none; font-size: .88rem; background: #fff; }
+.lab-cats a:hover, .lab-cats a.current { background: #1B2A4A; color: #fff; border-color: #1B2A4A; }
+.lab-archive-head { display: flex; gap: 26px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 20px; }
+.lab-archive-head > img { width: 340px; max-width: 100%; border-radius: 16px; box-shadow: 0 14px 40px rgba(15,27,45,.14); }
+.lab-facts { width: 100%; border-collapse: collapse; margin: 24px 0; font-size: .95rem; }
+.lab-facts th, .lab-facts td { padding: 11px 14px; border-bottom: 1px solid #E3E9F2; text-align: left; }
+.lab-facts th { width: 210px; color: #1B2A4A; }
+.lab-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 30px; }
+.lab-thumbs img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.lab-pagination { display: flex; gap: 8px; justify-content: center; margin: 40px 0; flex-wrap: wrap; }
+.lab-pagination a, .lab-pagination span { padding: 8px 14px; border: 1px solid #E3E9F2; border-radius: 8px;
+  color: #1B2A4A; text-decoration: none; }
+.lab-pagination .current { background: #1B2A4A; color: #fff; }
+.lab-list-item { display: flex; gap: 22px; padding: 20px 0; border-bottom: 1px solid #E3E9F2; }
+.lab-list-item > img { width: 210px; height: 140px; object-fit: cover; border-radius: 12px; flex: none; }
+.lab-list-item h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.lab-list-item h2 a { color: #1B2A4A; text-decoration: none; }
+@media (max-width: 900px) {
+  .lab-prod-grid { grid-template-columns: repeat(2, 1fr); }
+  .lab-thumbs { grid-template-columns: repeat(3, 1fr); }
+  .lab-list-item { flex-direction: column; }
+  .lab-list-item > img { width: 100%; height: 200px; }
+}
+@media (max-width: 560px) { .lab-prod-grid { grid-template-columns: 1fr; } }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="horizbox">
+  <rect width="48" height="48" rx="12" fill="#1B2A4A"/>
+  <path d="M8 19 Q24 7 40 19" stroke="#FF5A2D" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M15 28.5 L24 23 L33 28.5 L24 34 Z" fill="#B8C4DC"/>
+  <path d="M15 28.5 L15 37.5 L24 43 L24 34 Z" fill="#ffffff"/>
+  <path d="M33 28.5 L33 37.5 L24 43 L24 34 Z" fill="#FF5A2D"/>
+</svg>
