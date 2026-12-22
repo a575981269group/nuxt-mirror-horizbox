@@ -596,3 +596,27 @@ body.lang-fading [data-i18n],body.lang-fading [data-i18n-html]{opacity:0;transfo
 .cat-links{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:center;margin-top:22px;font-size:14px;font-weight:600}
 .cat-links a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .2s,border-color .2s}
 .cat-links a:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ===== HRZ-QLT-08: WCAG 2.1 AA contrast + accessible-name patch ===== */
+.kicker,
+.cap-card .cap-num,
+.qs-cfg-link,
+.lab-tag,
+.gal-filters button span,
+#galFilters button span { color: #B4370F !important; }
+
+.gfx-note,
+.qs-foot { color: #556072 !important; }
+
+/* 筛选器计数：去掉 0.6 透明度造成的浅色混合；激活项文字保持白色 */
+#galFilters button span { opacity: 1 !important; }
+#galFilters button.active span { color: #fff !important; }
+
+.chip.active { background: #B4370F !important; border-color: #B4370F !important; }
+
+/* 语言按钮：给按钮不透明背景，避免 axe 按透明背景误判为白底 */
+.lang-toggle { background: #1B2A4A !important; }
+.lang-opt.active { color: #fff !important; }
+
+.lab-content .wp-block-paragraph a,
+.blog-post .wp-block-paragraph a { color: #B4370F !important; }

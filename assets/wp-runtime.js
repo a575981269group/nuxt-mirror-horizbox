@@ -65,7 +65,12 @@
     m('property', 'og:url', location.origin + location.pathname + location.search);
     if (img) m('property', 'og:image', img);
     var d = document.querySelector('meta[name="description"]');
-    if (d && p.excerpt) d.setAttribute('content', p.excerpt);
+    if (d && p.excerpt) {
+      /* HRZ-QLT-05：WP 摘要可能超 160 字符，截断到 SEO 建议区间（50–160） */
+      var ex = String(p.excerpt).replace(/\s+/g, ' ').trim();
+      if (ex.length > 160) ex = ex.slice(0, 157).replace(/[\s,;.:\-—]+$/, '') + '…';
+      d.setAttribute('content', ex);
+    }
   }
 
   /* 服务端 rewrite 不改变浏览器地址栏，详情 slug 需从路径解析 */

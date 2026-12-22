@@ -268,7 +268,8 @@ function applyLang(l, animate = true){
     setTimeout(doSwap, 180);
   } else doSwap();
 }
-$('#langToggle').addEventListener('click', e => {
+const langToggle = $('#langToggle');
+if (langToggle) langToggle.addEventListener('click', e => {
   const opt = e.target.closest('.lang-opt');
   applyLang(opt ? opt.dataset.lang : (lang === 'en' ? 'zh' : 'en'));
 });
@@ -292,6 +293,7 @@ function qtyToSlider(q){ return Math.round(100 * Math.log(q/100) / Math.log(500)
 
 function buildMaterialChips(){
   const wrap = $('#matGroup');
+  if (!wrap) return;
   wrap.innerHTML = '';
   STYLES[state.style].mats.forEach(m => {
     const b = document.createElement('button');
@@ -323,25 +325,26 @@ function tween(el, target, formatter){
 }
 
 function updateQuote(animate = true){
+  const summary = $('#quoteSummary');
+  if (!summary) return;   /* 报价配置器仅首页存在，其它页面跳过 */
   const s = STYLES[state.style];
   $('#rSize').textContent  = state.L + ' × ' + state.W + ' × ' + state.H + (lang==='zh' ? ' 英寸' : ' in');
   $('#rMat').textContent   = I18N[lang]['mat.' + state.mat];
   $('#rPrint').textContent = I18N[lang][PRINT_KEY[state.printSel]] + ' · ' + I18N[lang][FINISH_KEY[state.finSel]];
   $('#rQty').textContent   = state.qty.toLocaleString() + (lang==='zh' ? ' 个' : ' pcs');
   $('#rLead').textContent  = s.lead[0] + '–' + s.lead[1] + (lang==='zh' ? ' 天' : ' days');
-  $('#qtyOut').textContent = state.qty.toLocaleString() + (lang==='zh' ? ' 个' : ' pcs');
-  $('#qsStyleTag').textContent = I18N[lang]['st.' + state.style];
-  $('#moqNote').textContent = I18N[lang]['q.moq'].replace('{moq}', s.minQty);
+  const qtyOut = $('#qtyOut'); if (qtyOut) qtyOut.textContent = state.qty.toLocaleString() + (lang==='zh' ? ' 个' : ' pcs');
+  const qsTag = $('#qsStyleTag'); if (qsTag) qsTag.textContent = I18N[lang]['st.' + state.style];
+  const moq = $('#moqNote'); if (moq) moq.textContent = I18N[lang]['q.moq'].replace('{moq}', s.minQty);
   const range = $('#qtyRange');
-  range.style.setProperty('--fill', range.value + '%');
+  if (range) range.style.setProperty('--fill', range.value + '%');
   if (animate){
-    const card = $('#quoteSummary');
-    card.classList.remove('bump'); void card.offsetWidth; card.classList.add('bump');
+    summary.classList.remove('bump'); void summary.offsetWidth; summary.classList.add('bump');
   }
   syncWaLinks();   // pre-filled WhatsApp text follows the live quote
 }
 
-/* control events */
+/* control events（配置器仅首页存在，逐个空值守卫） */
 $$('#styleCards .style-card').forEach(btn => btn.addEventListener('click', () => {
   $$('#styleCards .style-card').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -350,14 +353,17 @@ $$('#styleCards .style-card').forEach(btn => btn.addEventListener('click', () =>
   buildMaterialChips();
   updateQuote();
 }));
-['dimL','dimW','dimH'].forEach((id,i) => $('#'+id).addEventListener('input', e => {
-  const v = parseFloat(e.target.value);
-  if (!isNaN(v)) state[['L','W','H'][i]] = Math.min(Math.max(v,0.5),40);
-  updateQuote();
-}));
-$('#printSel').addEventListener('change', e => { state.printSel = e.target.value; updateQuote(); });
-$('#finSel').addEventListener('change',  e => { state.finSel  = e.target.value; updateQuote(); });
-$('#qtyRange').addEventListener('input', e => {
+['dimL','dimW','dimH'].forEach((id,i) => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', e => {
+    const v = parseFloat(e.target.value);
+    if (!isNaN(v)) state[['L','W','H'][i]] = Math.min(Math.max(v,0.5),40);
+    updateQuote();
+  });
+});
+const printSel = $('#printSel'); if (printSel) printSel.addEventListener('change', e => { state.printSel = e.target.value; updateQuote(); });
+const finSel = $('#finSel'); if (finSel) finSel.addEventListener('change',  e => { state.finSel  = e.target.value; updateQuote(); });
+const qtyRange = $('#qtyRange'); if (qtyRange) qtyRange.addEventListener('input', e => {
   state.qty = sliderToQty(+e.target.value);
   updateQuote();
 });
@@ -371,7 +377,8 @@ $$('.pc-link').forEach(a => a.addEventListener('click', () => {
 }));
 
 /* request formal quote → prefill message */
-$('#reqQuoteBtn').addEventListener('click', () => {
+const reqQuoteBtn = $('#reqQuoteBtn');
+if (reqQuoteBtn) reqQuoteBtn.addEventListener('click', () => {
   const body = I18N[lang]['q.emailBody']
     .replace('{style}', I18N[lang]['st.' + state.style])
     .replace('{L}', state.L).replace('{W}', state.W).replace('{H}', state.H)
@@ -380,12 +387,12 @@ $('#reqQuoteBtn').addEventListener('click', () => {
     .replace('{finish}', I18N[lang][FINISH_KEY[state.finSel]])
     .replace('{qty}', state.qty.toLocaleString());
   const msg = $('#fMsg');
-  msg.value = body;
-  msg.focus();
+  if (msg) { msg.value = body; msg.focus(); }
 });
 
 /* ---------------- Contact form — real lead capture to WP REST ---------------- */
-$('#contactForm').addEventListener('submit', async e => {
+const contactForm = $('#contactForm');
+if (contactForm) contactForm.addEventListener('submit', async e => {
   e.preventDefault();
   const form = e.target;
   const btn  = form.querySelector('button[type=submit]');
@@ -478,19 +485,20 @@ $('#contactForm').addEventListener('submit', async e => {
 
 /* ---------------- Header scroll state ---------------- */
 const header = $('#header');
-window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30), {passive:true});
+if (header) window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30), {passive:true});
 
 /* ---------------- Mobile nav ---------------- */
-const nav = $('#nav'), backdrop = $('#navBackdrop');
+const nav = $('#nav'), backdrop = $('#navBackdrop'), hamburger = $('#hamburger');
 function setNav(open){
+  if (!nav) return;
   nav.classList.toggle('open', open);
-  backdrop.classList.toggle('show', open);
+  if (backdrop) backdrop.classList.toggle('show', open);
   document.body.style.overflow = open ? 'hidden' : '';
 }
-$('#hamburger').addEventListener('click', () => setNav(!nav.classList.contains('open')));
-backdrop.addEventListener('click', () => setNav(false));
-nav.addEventListener('click', e => { if (e.target.tagName === 'A') setNav(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) setNav(false); });
+if (hamburger) hamburger.addEventListener('click', () => setNav(!nav || !nav.classList.contains('open')));
+if (backdrop) backdrop.addEventListener('click', () => setNav(false));
+if (nav) nav.addEventListener('click', e => { if (e.target.tagName === 'A') setNav(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav && nav.classList.contains('open')) setNav(false); });
 window.addEventListener('resize', () => { if (window.innerWidth > 680) setNav(false); });
 
 /* ---------------- Scroll reveal ---------------- */
@@ -525,25 +533,32 @@ $$('[data-tilt]').forEach(card => {
   card.addEventListener('mouseleave', () => card.style.transform = '');
 });
 
-/* ---------------- Testimonial slider ---------------- */
-let tIndex = 0; const tCount = 3;
-const dotsWrap = $('#tDots');
-for (let i=0;i<tCount;i++){
-  const d = document.createElement('span');
-  if (i===0) d.classList.add('active');
-  d.addEventListener('click', () => goTo(i));
-  dotsWrap.appendChild(d);
-}
+/* ---------------- Testimonial slider（仅首页） ---------------- */
+const testiTrack = $('#testiTrack'), dotsWrap = $('#tDots');
+let tIndex = 0, tTimer = null; const tCount = 3;
 function goTo(i){
   tIndex = (i + tCount) % tCount;
-  $('#testiTrack').style.transform = `translateX(-${tIndex*100}%)`;
-  $$('#tDots span').forEach((d,j) => d.classList.toggle('active', j===tIndex));
+  const track = $('#testiTrack');
+  if (track) track.style.transform = `translateX(-${tIndex*100}%)`;
+  if (dotsWrap) $$('#tDots span').forEach((d,j) => d.classList.toggle('active', j===tIndex));
 }
-$('#tPrev').addEventListener('click', () => goTo(tIndex-1));
-$('#tNext').addEventListener('click', () => goTo(tIndex+1));
-let tTimer = setInterval(() => goTo(tIndex+1), 6000);
-$('#testiTrack').closest('.testi-wrap').addEventListener('mouseenter', () => clearInterval(tTimer));
-$('#testiTrack').closest('.testi-wrap').addEventListener('mouseleave', () => tTimer = setInterval(() => goTo(tIndex+1), 6000));
+if (testiTrack && dotsWrap) {
+  for (let i=0;i<tCount;i++){
+    const d = document.createElement('span');
+    if (i===0) d.classList.add('active');
+    d.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const tPrev = $('#tPrev'), tNext = $('#tNext');
+  if (tPrev) tPrev.addEventListener('click', () => goTo(tIndex-1));
+  if (tNext) tNext.addEventListener('click', () => goTo(tIndex+1));
+  tTimer = setInterval(() => goTo(tIndex+1), 6000);
+  const wrap = testiTrack.closest('.testi-wrap');
+  if (wrap) {
+    wrap.addEventListener('mouseenter', () => clearInterval(tTimer));
+    wrap.addEventListener('mouseleave', () => { tTimer = setInterval(() => goTo(tIndex+1), 6000); });
+  }
+}
 
 /* ---------------- WhatsApp ---------------- */
 const WA = (window.SITE_CONFIG && window.SITE_CONFIG.wa) || '8618675845888';
@@ -559,7 +574,8 @@ function quoteMsg(){
     .replace('{qty}', state.qty.toLocaleString());
 }
 function syncWaLinks(){
-  $('#waQuoteBtn').href = waLink(quoteMsg());
+  const waQuoteBtn = $('#waQuoteBtn');
+  if (waQuoteBtn) waQuoteBtn.href = waLink(quoteMsg());
   $$('.pc-wa').forEach(a => {
     const name = I18N[lang][a.dataset.p + '.t'];
     a.href = waLink(I18N[lang]['wa.product'].replace('{p}', name));
@@ -570,14 +586,18 @@ function syncWaLinks(){
 /* 悬浮气泡：点击展开 / 关闭 / 点击外部关闭 / 首次来访自动弹一次 */
 const fab = $('#waFab');
 function toggleFab(open){
+  if (!fab) return;
   fab.classList.toggle('open', open);
   if (open) sessionStorage.setItem('hp-wa-seen', '1');
 }
-$('#waBubble').addEventListener('click', e => { e.stopPropagation(); toggleFab(!fab.classList.contains('open')); });
-$('#waPanelClose').addEventListener('click', e => { e.stopPropagation(); toggleFab(false); });
-document.addEventListener('click', e => { if (fab.classList.contains('open') && !fab.contains(e.target)) toggleFab(false); });
-setTimeout(() => { if (!sessionStorage.getItem('hp-wa-seen')) toggleFab(true); }, 6000);
-setTimeout(() => { if (fab.classList.contains('open')) toggleFab(false); }, 14000);
+if (fab) {
+  const bubble = $('#waBubble'), panelClose = $('#waPanelClose');
+  if (bubble) bubble.addEventListener('click', e => { e.stopPropagation(); toggleFab(!fab.classList.contains('open')); });
+  if (panelClose) panelClose.addEventListener('click', e => { e.stopPropagation(); toggleFab(false); });
+  document.addEventListener('click', e => { if (fab.classList.contains('open') && !fab.contains(e.target)) toggleFab(false); });
+  setTimeout(() => { if (!sessionStorage.getItem('hp-wa-seen')) toggleFab(true); }, 6000);
+  setTimeout(() => { if (fab.classList.contains('open')) toggleFab(false); }, 14000);
+}
 
 /* ---------------- Product gallery ---------------- */
 const CATS = ['all','rigid','folding','mailer','bag','corrugated','special'];
@@ -589,7 +609,8 @@ const srcOf = f => 'https://horizbox.com/assets/products/' + f;
 const catCount = c => c === 'all' ? P().length : P().filter(p => p.cat === c).length;
 
 function renderFilters(){
-  const wrap = $('#galFilters'); wrap.innerHTML = '';
+  const wrap = $('#galFilters'); if (!wrap) return;
+  wrap.innerHTML = '';
   CATS.forEach(c => {
     const b = document.createElement('button');
     b.className = c === galCat ? 'active' : '';
@@ -600,7 +621,8 @@ function renderFilters(){
 }
 
 function renderGallery(){
-  const grid = $('#galGrid'); grid.innerHTML = '';
+  const grid = $('#galGrid'); if (!grid) return;
+  grid.innerHTML = '';
   const list = P().filter(p => galCat === 'all' || p.cat === galCat);
   list.slice(0, galShown).forEach((p, i) => {
     const card = document.createElement('article');
@@ -614,9 +636,11 @@ function renderGallery(){
     grid.appendChild(card);
   });
   const total = P().filter(p => galCat === 'all' || p.cat === galCat).length;
-  $('#galMore').parentElement.hidden = galShown >= total;
+  const galMore = $('#galMore');
+  if (galMore && galMore.parentElement) galMore.parentElement.hidden = galShown >= total;
 }
-$('#galMore').addEventListener('click', () => { galShown += PAGE; renderGallery(); });
+const galMore = $('#galMore');
+if (galMore) galMore.addEventListener('click', () => { galShown += PAGE; renderGallery(); });
 
 /* ---------------- Lightbox ---------------- */
 let lbList = [], lbThumbs = [], lbIdx = 0, lbName = '', lbCat = 'rigid', lbToken = 0;
@@ -651,28 +675,33 @@ function lbGo(i){
   img.onload = img.onerror = () => { if (token === lbToken) img.classList.remove('lb-loading'); };
   img.src = srcOf(lbList[lbIdx]);   /* 一次直载原图，不再先缩略图 */
 }
-function closeLb(){ $('#lightbox').hidden = true; document.body.style.overflow = ''; }
-$('#lbClose').addEventListener('click', closeLb);
-$('#lbPrev').addEventListener('click', () => lbGo(lbIdx - 1));
-$('#lbNext').addEventListener('click', () => lbGo(lbIdx + 1));
-$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox' || e.target.classList.contains('lb-stage')) closeLb(); });
-$('#lbQuote').addEventListener('click', () => {
-  const st = CAT2STYLE[lbCat] || 'rigid';
-  closeLb();
-  const btn = document.querySelector('.style-card[data-style="' + st + '"]');
-  if (btn) btn.click();
-  setTimeout(() => $('#quote').scrollIntoView({ behavior: 'smooth' }), 80);
-});
-document.addEventListener('keydown', e => {
-  if ($('#lightbox').hidden) return;
-  if (e.key === 'Escape') closeLb();
-  if (e.key === 'ArrowLeft') lbGo(lbIdx - 1);
-  if (e.key === 'ArrowRight') lbGo(lbIdx + 1);
-});
+function closeLb(){ const lb = $('#lightbox'); if (lb) lb.hidden = true; document.body.style.overflow = ''; }
+const lightbox = $('#lightbox');
+if (lightbox) {
+  const lbClose = $('#lbClose'); if (lbClose) lbClose.addEventListener('click', closeLb);
+  const lbPrev = $('#lbPrev'); if (lbPrev) lbPrev.addEventListener('click', () => lbGo(lbIdx - 1));
+  const lbNext = $('#lbNext'); if (lbNext) lbNext.addEventListener('click', () => lbGo(lbIdx + 1));
+  lightbox.addEventListener('click', e => { if (e.target.id === 'lightbox' || e.target.classList.contains('lb-stage')) closeLb(); });
+  const lbQuote = $('#lbQuote');
+  if (lbQuote) lbQuote.addEventListener('click', () => {
+    const st = CAT2STYLE[lbCat] || 'rigid';
+    closeLb();
+    const btn = document.querySelector('.style-card[data-style="' + st + '"]');
+    if (btn) btn.click();
+    setTimeout(() => { const q = $('#quote'); if (q) q.scrollIntoView({ behavior: 'smooth' }); }, 80);
+  });
+  document.addEventListener('keydown', e => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') lbGo(lbIdx - 1);
+    if (e.key === 'ArrowRight') lbGo(lbIdx + 1);
+  });
+}
 
 /* ---------------- Init ---------------- */
-state.printSel = $('#printSel').value;
-state.finSel = $('#finSel').value;
-$('#qtyRange').value = qtyToSlider(state.qty);
+const initPrint = $('#printSel'), initFin = $('#finSel'), initRange = $('#qtyRange');
+if (initPrint) state.printSel = initPrint.value;
+if (initFin) state.finSel = initFin.value;
+if (initRange) initRange.value = qtyToSlider(state.qty);
 applyLang(lang, false);
 updateQuote(false);
